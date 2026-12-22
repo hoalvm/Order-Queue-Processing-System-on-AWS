@@ -3,6 +3,12 @@ let pollTimer = null;
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+function formatDateTime(value) {
+  if (!value) return value;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("vi-VN");
+}
+
 function stepsHtml(status) {
   const order = ["PENDING", "PROCESSING", "COMPLETED"];
   const idx = order.indexOf(status);
@@ -24,8 +30,8 @@ function orderHtml(data, title) {
   if (data.customerName) rows.push(["Khách hàng", data.customerName]);
   if (data.productName) rows.push(["Sản phẩm", data.productName]);
   if (data.quantity !== undefined && data.quantity !== null) rows.push(["Số lượng", data.quantity]);
-  if (data.createdAt) rows.push(["Thời gian tạo", data.createdAt]);
-  if (data.updatedAt) rows.push(["Cập nhật cuối", data.updatedAt]);
+  if (data.createdAt) rows.push(["Thời gian tạo", formatDateTime(data.createdAt)]);
+  if (data.updatedAt) rows.push(["Cập nhật cuối", formatDateTime(data.updatedAt)]);
   if (rows.length) {
     html += `<dl class="meta">${rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
   }
@@ -47,6 +53,10 @@ async function fetchOrder(orderId) {
 async function lookup(orderId, target) {
   const data = await fetchOrder(orderId);
   target.innerHTML = orderHtml(data, "Kết quả tra cứu");
+  const createResult = document.getElementById("createResult");
+  if (createResult && createResult.textContent.includes(orderId)) {
+    createResult.innerHTML = orderHtml(data, "Đặt hàng thành công");
+  }
   return data;
 }
 
@@ -164,12 +174,6 @@ document.getElementById("lookupForm").addEventListener("submit", async (event) =
 
 
 const invoiceCache = {};
-
-function formatDateTime(value) {
-  if (!value) return value;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("vi-VN");
-}
 
 async function showInvoice(orderId) {
   const modal = document.getElementById("invoiceModal");

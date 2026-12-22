@@ -30,7 +30,7 @@ function orderHtml(data, title) {
     html += `<dl class="meta">${rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
   }
   if (data.invoiceUrl) {
-    html += `<a class="invoice" href="${esc(data.invoiceUrl)}" target="_blank" rel="noopener">Mở hóa đơn</a>`;
+    html += `<button type="button" class="invoice" onclick="showInvoice('${esc(data.orderId)}')">Mở hóa đơn</button>`;
   } else if (status !== "FAILED") {
     html += `<p class="note">Hóa đơn sẽ xuất hiện tại đây khi đơn chuyển sang COMPLETED.</p>`;
   }
@@ -160,4 +160,57 @@ document.getElementById("lookupForm").addEventListener("submit", async (event) =
     btn.disabled = false;
     btn.textContent = "Tra cứu";
   }
+});
+
+
+const invoiceCache = {};
+
+async function showInvoice(orderId) {
+  const modal = document.getElementById("invoiceModal");
+  const body = document.getElementById("invoiceBody");
+  document.getElementById("invoiceCode").textContent = "Mã đơn: " + orderId;
+  body.innerHTML = "<p>Đang tải hóa đơn...</p>";
+  modal.hidden = false;
+  try {
+    let invoice = invoiceCache[orderId];
+    if (!invoice) {
+      const orderResponse = await fetch(`${API_BASE_URL}/orders/${encodeURIComponent(orderId)}`);
+      const order = await orderResponse.json();
+      invoice = {orderId: order.orderId, status: order.status, orderData: order};
+      if (order.invoiceUrl) {
+        try {
+          const invoiceResponse = await fetch(order.invoiceUrl);
+          if (invoiceResponse.ok) invoice = await invoiceResponse.json();
+        } catch (error) { /* Dùng dữ liệu đơn hàng nếu không đọc được file hóa đơn. */ }
+      }
+      invoiceCache[orderId] = invoice;
+    }
+    const data = invoice.orderData || {};
+    const rows = [
+      ["Khách hàng", data.customerName],
+      ["Số điện thoại", data.phone],
+      ["Địa chỉ giao hàng", data.address],
+      ["Sản phẩm", data.productName],
+      ["Số lượng", data.quantity],
+      ["Trạng thái", invoice.status],
+      ["Thời gian tạo đơn", data.createdAt],
+      ["Thời gian xuất hóa đơn", invoice.generatedAt]
+    ].filter(([, value]) => value !== undefined && value !== null && value !== "");
+    body.innerHTML = rows.map(([label, value]) =>
+      `<div class="invoice-row"><span>${esc(label)}</span><strong class="${label === "Trạng thái" ? "invoice-status" : ""}">${esc(value)}</strong></div>`
+    ).join("");
+  } catch (error) {
+    body.innerHTML = "<p>Không tải được hóa đơn. Vui lòng thử lại sau.</p>";
+  }
+}
+
+function closeInvoice() {
+  document.getElementById("invoiceModal").hidden = true;
+}
+
+document.getElementById("closeInvoice").addEventListener("click", closeInvoice);
+document.getElementById("doneInvoice").addEventListener("click", closeInvoice);
+document.getElementById("printInvoice").addEventListener("click", () => window.print());
+document.getElementById("invoiceModal").addEventListener("click", (event) => {
+  if (event.target.id === "invoiceModal") closeInvoice();
 });

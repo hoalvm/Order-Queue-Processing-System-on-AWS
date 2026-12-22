@@ -45,3 +45,20 @@
   .error{color:var(--bad);font-weight:650;line-height:1.5}
   .note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:12px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 28px}
+
+.muted{color:var(--muted);margin:4px 0 0}
+.modal{position:fixed;inset:0;background:rgba(15,23,32,.55);display:grid;place-items:center;padding:18px;z-index:50}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.modal-head h2{margin:0}
+.icon-btn{width:38px;height:38px;padding:0;border-radius:50%;background:#eef2f5;color:var(--ink);font-size:22px;line-height:1}
+.invoice-body{padding:16px 0 4px}
+.invoice-row{display:flex;justify-content:space-between;gap:24px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.invoice-row span{color:var(--muted)}
+.invoice-row strong{text-align:right}
+.invoice-status{color:#15803d}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.modal-actions button{width:auto}
+.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+@media print{body>*{display:none!important}.modal{display:block!important;position:static;background:#fff;padding:0}.modal-card{box-shadow:none;max-height:none}.modal-actions,.icon-btn{display:none!important}}

@@ -86,5 +86,22 @@
 </main>
 
 <script src="js/app.js" defer></script>
+
+  <div id="invoiceModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="invoiceTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="invoiceTitle">Hóa đơn điện tử</h2>
+          <p id="invoiceCode" class="muted"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeInvoice" aria-label="Đóng">×</button>
+      </div>
+      <div id="invoiceBody" class="invoice-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" id="printInvoice">In hóa đơn</button>
+        <button type="button" id="doneInvoice">Đóng</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -53,10 +53,6 @@ async function fetchOrder(orderId) {
 async function lookup(orderId, target) {
   const data = await fetchOrder(orderId);
   target.innerHTML = orderHtml(data, "Kết quả tra cứu");
-  const createResult = document.getElementById("createResult");
-  if (createResult && createResult.textContent.includes(orderId)) {
-    createResult.innerHTML = orderHtml(data, "Đặt hàng thành công");
-  }
   return data;
 }
 
@@ -140,7 +136,7 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || data.message || `Gửi đơn thất bại (HTTP ${res.status})`);
-    out.innerHTML = orderHtml(data, "Đặt hàng thành công");
+    out.innerHTML = `<div><strong>Đặt hàng thành công</strong></div><p>Mã đơn: <span class="order-id">${esc(data.orderId)}</span></p><p class="note">Hệ thống đang xử lý đơn. Trạng thái và hóa đơn hiển thị ở khung Tra cứu đơn hàng.</p>`;
     document.getElementById("orderId").value = data.orderId;
     document.getElementById("lookupResult").innerHTML = "Đang tự động cập nhật trạng thái đơn...";
     startPolling(data.orderId);

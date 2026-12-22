@@ -82,6 +82,18 @@ tải xử lý nền, tránh quá tải các dịch vụ phía sau.
 Truy cập bản đã triển khai:
 http://order-queue-frontend-nguyenthihoa-us-east-1.s3-website-us-east-1.amazonaws.com
 
+## Chạy giao diện ở máy local
+
+```bash
+git clone https://github.com/hoalvm/Order-Queue-Processing-System-on-AWS.git
+cd Order-Queue-Processing-System-on-AWS/frontend
+python -m http.server 8000
+```
+
+Sau đó mở trình duyệt tại http://localhost:8000. Giao diện chạy local vẫn gọi
+API trên AWS nên đặt hàng, tra cứu và mở hóa đơn hoạt động như bản đã triển khai.
+Giữ Terminal đang chạy server, bấm Ctrl+C khi muốn dừng.
+
 ## Cấu trúc thư mục
 
 ```text

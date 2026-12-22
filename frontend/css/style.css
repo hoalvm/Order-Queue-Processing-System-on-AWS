@@ -60,5 +60,5 @@
 .invoice-status{color:#15803d}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
 .modal-actions button{width:auto}
-.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.secondary{background:#eef2f5;color:var(--navy);border:1px solid var(--line)}
 @media print{body>*{display:none!important}.modal{display:block!important;position:static;background:#fff;padding:0}.modal-card{box-shadow:none;max-height:none}.modal-actions,.icon-btn{display:none!important}}

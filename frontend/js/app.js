@@ -165,6 +165,12 @@ document.getElementById("lookupForm").addEventListener("submit", async (event) =
 
 const invoiceCache = {};
 
+function formatDateTime(value) {
+  if (!value) return value;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("vi-VN");
+}
+
 async function showInvoice(orderId) {
   const modal = document.getElementById("invoiceModal");
   const body = document.getElementById("invoiceBody");
@@ -193,8 +199,8 @@ async function showInvoice(orderId) {
       ["Sản phẩm", data.productName],
       ["Số lượng", data.quantity],
       ["Trạng thái", invoice.status],
-      ["Thời gian tạo đơn", data.createdAt],
-      ["Thời gian xuất hóa đơn", invoice.generatedAt]
+      ["Thời gian tạo đơn", formatDateTime(data.createdAt)],
+      ["Thời gian xuất hóa đơn", formatDateTime(invoice.generatedAt)]
     ].filter(([, value]) => value !== undefined && value !== null && value !== "");
     body.innerHTML = rows.map(([label, value]) =>
       `<div class="invoice-row"><span>${esc(label)}</span><strong class="${label === "Trạng thái" ? "invoice-status" : ""}">${esc(value)}</strong></div>`

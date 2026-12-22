@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ thống xử lý hàng đợi đơn hàng</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">OQ</div>
+      <div>
+        <h1>Hệ thống xử lý hàng đợi đơn hàng</h1>
+        <p class="subtitle">Cổng tiếp nhận và tra cứu đơn hàng</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Đặt hàng</h2>
+    <form id="orderForm">
+      <label for="customerName">Họ tên khách hàng *</label>
+      <input id="customerName" placeholder="Ví dụ: Nguyễn Văn A" required>
+      <label for="phone">Số điện thoại *</label>
+      <input id="phone" placeholder="Ví dụ: 0900000000" inputmode="tel" required>
+      <label for="productName">Sản phẩm *</label>
+      <select id="productName" required>
+        <option value="">-- Chọn sản phẩm --</option>
+        <optgroup label="Thời trang">
+          <option value="Áo thun">Áo thun</option>
+          <option value="Áo sơ mi">Áo sơ mi</option>
+          <option value="Quần jean">Quần jean</option>
+          <option value="Váy">Váy</option>
+          <option value="Giày thể thao">Giày thể thao</option>
+        </optgroup>
+        <optgroup label="Mỹ phẩm">
+          <option value="Son môi">Son môi</option>
+          <option value="Kem dưỡng da">Kem dưỡng da</option>
+          <option value="Sữa rửa mặt">Sữa rửa mặt</option>
+          <option value="Nước hoa">Nước hoa</option>
+        </optgroup>
+        <optgroup label="Điện tử">
+          <option value="Tai nghe">Tai nghe</option>
+          <option value="Chuột không dây">Chuột không dây</option>
+          <option value="Bàn phím">Bàn phím</option>
+          <option value="Sạc dự phòng">Sạc dự phòng</option>
+        </optgroup>
+        <optgroup label="Gia dụng">
+          <option value="Bình giữ nhiệt">Bình giữ nhiệt</option>
+          <option value="Đèn bàn">Đèn bàn</option>
+          <option value="Máy xay sinh tố">Máy xay sinh tố</option>
+        </optgroup>
+      </select>
+      <div class="row">
+        <div>
+          <label for="variant" id="variantLabel">Phân loại *</label>
+          <select id="variant" required disabled>
+            <option value="">-- Chọn sản phẩm trước --</option>
+          </select>
+        </div>
+        <div>
+          <label for="quantity">Số lượng *</label>
+          <input id="quantity" type="number" min="1" step="1" value="1" required>
+        </div>
+      </div>
+      <label for="address">Địa chỉ giao hàng *</label>
+      <input id="address" placeholder="Nhập địa chỉ giao hàng" required>
+      <button id="orderBtn" type="submit">Gửi đơn hàng</button>
+    </form>
+    <div id="createResult" class="result"></div>
+  </section>
+
+  <section>
+    <h2>Tra cứu đơn hàng</h2>
+    <form id="lookupForm">
+      <label for="orderId">Mã đơn hàng (orderId)</label>
+      <input id="orderId" placeholder="Ví dụ: ord-5b7fc50c894f" required>
+      <button id="lookupBtn" class="secondary" type="submit">Tra cứu</button>
+    </form>
+    <div id="lookupResult" class="result"></div>
+  </section>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>

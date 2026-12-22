@@ -26,7 +26,7 @@
   button{margin-top:20px;width:100%;border:0;border-radius:8px;padding:12px 18px;background:var(--brand);color:#fff;font-size:16px;font-weight:750;cursor:pointer}
   button:hover{background:var(--brand-dark)}
   button:disabled{opacity:.6;cursor:wait}
-  button.secondary{background:var(--navy)}
+  button.secondary{background:#eef2f5;color:var(--navy)}
   .result{margin-top:18px;border:1px dashed #cbd5e1;border-radius:14px;padding:16px;background:#f8fafc;min-height:92px}
   .result:empty{display:none}
   .badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.02em}
